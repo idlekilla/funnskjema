@@ -1,206 +1,411 @@
+
 <!doctype html>
 <html lang="no">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Funnskjema gjør det enklere å registrere, dokumentere og dele funn fra metalldetekting." />
-  <title>Funnskjema – Rapporter funn. Del historien.</title>
-  <link rel="stylesheet" href="styles.css" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description"
+          content="Funnskjema har blitt til Fornfunn. Besøk vår nye nettside og last ned appen for Android og iOS.">
+
+    <meta name="theme-color" content="#151816">
+
+    <title>Funnskjema har blitt til Fornfunn</title>
+
+    <style>
+        :root {
+            color-scheme: dark;
+
+            --background: #151816;
+            --gold: #D9B676;
+            --gold-hover: #E8C98E;
+            --text: #F0EDE6;
+            --muted: #ADAFA6;
+            --outline: #44483F;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            min-height: 100svh;
+
+            display: flex;
+            flex-direction: column;
+
+            font-family: system-ui, -apple-system,
+                         BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+            color: var(--text);
+
+            background:
+                radial-gradient(
+                    ellipse at 50% 20%,
+                    #292E25 0%,
+                    transparent 55%
+                ),
+                var(--background);
+        }
+
+        main {
+            flex: 1;
+            display: grid;
+            place-items: center;
+            padding: 48px 24px;
+        }
+
+        .content {
+            width: 100%;
+            max-width: 540px;
+            text-align: center;
+        }
+
+        .eyebrow {
+            margin: 0 0 32px;
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .old-name {
+            margin: 0;
+            color: #888C86;
+            font-size: clamp(26px, 6vw, 36px);
+            font-weight: 400;
+            text-decoration: line-through;
+            text-decoration-thickness: 2px;
+        }
+
+        .transition-arrow {
+            display: block;
+            margin: 18px auto;
+            color: var(--gold);
+            width: 26px;
+            height: 26px;
+        }
+
+        h1 {
+            margin: 0 0 24px;
+            color: var(--gold);
+            font-size: clamp(52px, 12vw, 84px);
+            font-weight: 700;
+            letter-spacing: -3px;
+            line-height: 1.1;
+        }
+
+        .subtitle {
+            margin: 0 0 16px;
+            font-size: 19px;
+            font-weight: 500;
+            line-height: 1.5;
+        }
+
+        .description {
+            max-width: 440px;
+            margin: 0 auto 32px;
+            color: var(--muted);
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .website-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+
+            width: 100%;
+            max-width: 380px;
+            min-height: 58px;
+            padding: 16px 24px;
+
+            border-radius: 14px;
+            background: var(--gold);
+            color: #211C13;
+
+            font-size: 17px;
+            font-weight: 700;
+
+            box-shadow: 0 8px 32px #00000030;
+            transition: background 180ms, transform 180ms;
+        }
+
+        .website-button:hover {
+            background: var(--gold-hover);
+            transform: translateY(-2px);
+        }
+
+        .download-section {
+            margin-top: 44px;
+        }
+
+        .download-label {
+            margin: 0 0 18px;
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .store-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .store-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+
+            flex: 1;
+            min-width: 165px;
+            max-width: 220px;
+            min-height: 66px;
+
+            padding: 12px 18px;
+            border: 1px solid var(--outline);
+            border-radius: 14px;
+
+            background: #090B0A;
+            color: #FFFFFF;
+
+            transition: border-color 180ms, transform 180ms,
+                        background 180ms;
+        }
+
+        .store-button:hover {
+            transform: translateY(-2px);
+            border-color: var(--gold);
+            background: #20231E;
+        }
+
+        .store-icon {
+            width: 30px;
+            height: 34px;
+            flex-shrink: 0;
+        }
+
+        .store-text {
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        .store-small {
+            font-size: 10px;
+            color: #BDBDBD;
+            line-height: 1.4;
+        }
+
+        .store-name {
+            font-size: 19px;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        a:focus-visible {
+            outline: 3px solid var(--gold);
+            outline-offset: 5px;
+        }
+
+        footer {
+            padding: 24px 16px;
+            text-align: center;
+            color: #898E85;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 380px) {
+            .store-buttons {
+                gap: 10px;
+            }
+
+            .store-button {
+                min-width: 0;
+                padding: 12px 10px;
+                gap: 8px;
+            }
+
+            .store-icon {
+                width: 24px;
+            }
+
+            .store-name {
+                font-size: 16px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            a {
+                transition: none !important;
+            }
+        }
+    </style>
 </head>
+
 <body>
-  <header class="site-header" id="top">
-    <a class="brand" href="#top" aria-label="Til toppen">
-      <img src="assets/homescreen_icon.png" alt="Funnskjema appikon" />
-      <span>Funnskjema</span>
-    </a>
-    <nav class="nav" aria-label="Hovedmeny">
-      <a href="#funksjoner">Funksjoner</a>
-      <a href="#bilder">Bilder</a>
-      <a href="#personvern">Personvern</a>
-      <a class="nav-play" href="https://play.google.com/store/apps/details?id=com.trondelag.funnskjema" target="_blank" rel="noopener">Google Play</a>
-    </nav>
-  </header>
 
-  <main>
-    <section class="hero section-pad">
-      <div class="hero-glow"></div>
-      <div class="hero-copy">
-        <p class="eyebrow">For metalldetektorister</p>
-        <h1>Rapporter funn. Del historien.</h1>
-        <p class="lead">
-          Funnskjema samler funnregistrering, grunneierinfo, posisjon, bilder,
-          feltkart, sporlogg, events og meldinger i én ryddig Android-app.
-        </p>
-        <div class="hero-actions">
-          <a class="button primary" href="https://play.google.com/store/apps/details?id=com.trondelag.funnskjema" target="_blank" rel="noopener">Last ned på Google Play</a>
-          <a class="button secondary" href="#bilder">Se appen</a>
-        </div>
-        <div class="mini-facts" aria-label="Nøkkelpunkter">
-          <span>Android</span>
-          <span>Feltkart</span>
-          <span>Sporlogg</span>
-          <span>Events</span>
-        </div>
-      </div>
+    <main>
+        <section class="content">
 
-      <div class="hero-visual" aria-label="Funnskjema illustrasjon">
-        <img src="assets/hero-funnskjema.png" alt="Funnskjema med metalldetektor, funnkart, sporlogg og funn" />
-      </div>
-    </section>
+            <p class="eyebrow">
+                Funnskjema har fått nytt navn
+            </p>
 
-    <section class="intro section-pad narrow">
-      <p>
-        Appen er laget for praktisk feltbruk: rask registrering, tydelige knapper,
-        lyst og mørkt grensesnitt og kartvisninger med satellitt, LiDAR, historiske kart,
-        grenser, kulturminner, direkte oppslag mot grunnbok, og research-verktøy.
-      </p>
-    </section>
+            <p class="old-name">Funnskjema</p>
 
-    <section class="original-stamp section-pad narrow" aria-label="Originalen for aktive detektorister i Norge">
-      <div class="stamp-mark">
-        <span>FIRST</span>
-        <strong>ORIGINAL</strong>
-        <span>NORGE</span>
-      </div>
-      <div class="stamp-copy">
-        <p class="eyebrow">Her begynte det</p>
-        <h2>Den første og originale appen for aktive detektorister i Norge</h2>
-        <p>
-          Funnskjema ble laget for praktisk bruk i felt — med rask registrering,
-          god datafangst og enkel innlevering.
-        </p>
-        <div class="stamp-points" aria-label="Funnskjema nøkkelpunkter">
-          <span>Idéen dukket opp i bilen på vei hjem fra et spennede søk høsten 2025.</span>
-          <span>Laget av detektorister for detektorister</span>
-        </div>
-      </div>
-    </section>
+            <svg class="transition-arrow"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.5"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
 
-    <section class="features section-pad" id="funksjoner">
-      <div class="section-title">
-        <p class="eyebrow">Alt på ett sted</p>
-        <h2>Fra funn i jord til ferdig rapport</h2>
-      </div>
+                <path d="M12 3v17"/>
+                <path d="m5 13 7 7 7-7"/>
 
-      <div class="feature-grid">
-        <article class="feature-card">
-          <span class="icon">▣</span>
-          <h3>Funnskjema</h3>
-          <p>Registrer finner, grunneier, posisjon, funntype, beskrivelser og bilder.</p>
-        </article>
-        <article class="feature-card">
-          <span class="icon">⌖</span>
-          <h3>Feltkart og posisjon</h3>
-          <p>Bruk satellitt, LiDAR, historiske kart og overlay med grenser og kulturminner. Research-funksjonen, med direkte oppslag mot grunnbok, gjør det enklere å undersøke området før og under feltarbeid.</p>
-        </article>
-        <article class="feature-card">
-          <span class="icon">⌁</span>
-          <h3>Sporlogg</h3>
-          <p>Loggfør turen din og få oversikt over ruter og feltarbeid over tid.</p>
-        </article>
-        <article class="feature-card">
-          <span class="icon">◎</span>
-          <h3>Funnkart</h3>
-          <p>Se funn samlet på kartet og få bedre oversikt over egen historikk.</p>
-        </article>
-        <article class="feature-card">
-          <span class="icon">✉</span>
-          <h3>Meldinger</h3>
-          <p>Del funnposisjon og bilde med andre når du ønsker å samarbeide.</p>
-        </article>
-        <article class="feature-card">
-          <span class="icon">◴</span>
-          <h3>Events</h3>
-          <p>Hold deg oppdatert på treff, turer og relevante arrangementer.</p>
-        </article>
-        <article class="feature-card">
-          <span class="icon">▤</span>
-          <h3>Rapport</h3>
-          <p>Samle funndata, bilder og kart i en ryddig rapport når funnet skal dokumenteres.</p>
-        </article>
-        <article class="feature-card">
-          <span class="icon">✓</span>
-          <h3>Feltstatistikk</h3>
-          <p>Hold kontroll på funn, grunneiere og sporlogger direkte fra startsiden.</p>
-        </article>
-      </div>
-    </section>
+            </svg>
 
-    <section class="showcase section-pad" id="bilder">
-      <div class="section-title">
-        <p class="eyebrow">Skjermbilder</p>
-        <h2>Designet for enkel feltbruk</h2>
-      </div>
+            <h1>Fornfunn</h1>
 
-      <div class="screenshot-carousel" aria-label="Skjermbilder fra Funnskjema">
-        <article class="screenshot-card home-card">
-          <img src="assets/hjem-feltstatistikk.png" alt="Startsiden i Funnskjema med feltstatistikk" />
-          <div>
-            <h3>Startside</h3>
-            <p>Rask tilgang til skjema, feltkart, funnkart, sporlogg, meldinger, events og feltstatistikk.</p>
-          </div>
-        </article>
+            <p class="subtitle">
+                Nytt navn. Ny nettside.<br>
+                Nå også for iPhone.
+            </p>
 
-        <article class="screenshot-card">
-          <img src="assets/funnskjema-skjema.png" alt="Funnskjema registreringsskjerm" />
-          <div>
-            <h3>Rask registrering</h3>
-            <p>Skjemaet holder detaljene ryddig, med posisjon, bilder og synlige seksjoner.</p>
-          </div>
-        </article>
+            <p class="description">
+                Funnskjema har blitt til Fornfunn.
+                Du finner oss nå på vår nye nettside,
+                og appen er tilgjengelig for både Android og iOS.
+            </p>
 
-        <article class="screenshot-card">
-          <img src="assets/feltkart-satellitt.png" alt="Satellittkart i appen" />
-          <div>
-            <h3>Feltkart</h3>
-            <p>Satellitt, LiDAR og historiske kart med overlay for grenser, kulturminner og research-funksjon.</p>
-          </div>
-        </article>
+            <a class="website-button"
+               href="https://fornfunn.no/">
 
-        <article class="screenshot-card">
-          <img src="assets/funnkart-norge.png" alt="Funnkart med markører i Norge" />
-          <div>
-            <h3>Funnkart</h3>
-            <p>Få oversikt over funnene dine på kart eller som liste.</p>
-          </div>
-        </article>
+                Besøk fornfunn.no
 
-        <article class="screenshot-card">
-          <img src="assets/meldinger.png" alt="Meldinger og deling av funnposisjon" />
-          <div>
-            <h3>Del funn</h3>
-            <p>Send posisjon og bilde når du vil dele et funn med andre.</p>
-          </div>
-        </article>
-      </div>
-    </section>
+                <svg width="20" height="20"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
 
-    <section class="wide-shot section-pad">
-      <img src="assets/hero-funnskjema.png" alt="Funnskjema oversiktsbilde" />
-    </section>
+                    <path d="M7 17 17 7"/>
+                    <path d="M7 7h10v10"/>
 
-    <section class="privacy section-pad narrow" id="personvern">
-      <p class="eyebrow">Trygg og praktisk</p>
-      <h2>Laget for egne funn og eget feltarbeid</h2>
-      <p>
-        Funnskjema er ment som et verktøy for å dokumentere funn på en ryddig måte.
-        Du velger selv hva du registrerer, lagrer og deler videre.
-      </p>
-    </section>
+                </svg>
+            </a>
 
-    <section class="cta section-pad">
-      <div>
-        <p class="eyebrow">Kun for Android</p>
-        <h2>Klar for neste tur?</h2>
-        <p>Bruk Funnskjema til å gjøre registreringen enklere når funnet ligger foran deg.</p>
-      </div>
-      <a class="button primary" href="https://play.google.com/store/apps/details?id=com.trondelag.funnskjema" target="_blank" rel="noopener">Åpne i Google Play</a>
-    </section>
-  </main>
+            <div class="download-section">
 
-  <footer class="footer">
-    <span>© 2026 Funnskjema</span>
-    <span>Rapporter funn. Del historien.</span>
-  </footer>
+                <p class="download-label">
+                    Last ned Fornfunn
+                </p>
+
+                <div class="store-buttons">
+
+                    <!-- Google Play -->
+
+                    <a class="store-button"
+                       href="https://play.google.com/store/apps/details?id=com.normannknot.fornfunn"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="Last ned Fornfunn på Google Play">
+
+                        <svg class="store-icon"
+                             viewBox="0 0 32 36"
+                             aria-hidden="true">
+
+                            <path fill="#38C4F2"
+                                  d="M2 2L19 18 2 34Z"/>
+
+                            <path fill="#39C977"
+                                  d="M2 2L25 13 19 18Z"/>
+
+                            <path fill="#ED5260"
+                                  d="M2 34L25 23 19 18Z"/>
+
+                            <path fill="#F6CA48"
+                                  d="M25 13L31 17Q33 18 31 20L25 23 19 18Z"/>
+
+                        </svg>
+
+                        <span class="store-text">
+                            <span class="store-small">Last ned på</span>
+                            <span class="store-name">Google Play</span>
+                        </span>
+
+                    </a>
+
+                    <!-- App Store -->
+
+                    <a class="store-button"
+                       href="https://apps.apple.com/no/app/fornfunn/id6820731464?l=nb"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="Last ned Fornfunn på App Store">
+
+                        <svg class="store-icon"
+                             viewBox="0 0 24 24"
+                             fill="currentColor"
+                             aria-hidden="true">
+
+                            <path d="M17.05 12.536c.03 3.136
+                                2.75 4.18 2.78 4.194-.023.073
+                                -.435 1.486-1.433 2.946-.863
+                                1.263-1.76 2.52-3.17 2.546
+                                -1.387.026-1.833-.822-3.42-.822
+                                -1.587 0-2.083.796-3.395.848
+                                -1.36.052-2.397-1.365-3.267-2.623
+                                -1.777-2.573-3.136-7.27-1.313-10.436
+                                .905-1.572 2.524-2.568 4.28-2.594
+                                1.337-.026 2.6.9 3.418.9
+                                .818 0 2.354-1.113 3.97-.95
+                                .677.028 2.575.273 3.794 2.056
+                                -.098.061-2.265 1.322-2.243 3.935
+                                M14.441 4.57c.723-.876
+                                1.209-2.095 1.076-3.309
+                                -1.042.042-2.303.694-3.05 1.57
+                                -.67.774-1.256 2.015-1.098 3.203
+                                1.162.09 2.349-.59 3.072-1.464Z"/>
+
+                        </svg>
+
+                        <span class="store-text">
+                            <span class="store-small">Last ned på</span>
+                            <span class="store-name">App Store</span>
+                        </span>
+
+                    </a>
+
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <footer>
+        © 2026 Fornfunn &middot; Rapporter funn. Del historien.
+    </footer>
+
 </body>
 </html>
